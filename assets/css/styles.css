@@ -1007,7 +1007,7 @@ a:hover {
 }
 
 .theme-toggle:focus {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-blue-bright);
   outline-offset: 2px;
 }
 
@@ -2578,8 +2578,10 @@ section#featured::after,
   }
 }
 
-/* Large Mobile to Small Tablet (768px and below) */
-@media screen and (max-width: 768px) {
+/* Mobile menu, used wherever the full menu does not fit on one line. It needs up to
+   1111px, plus 17px for a scrollbar and a little to spare. Measure again after changing
+   the menu, and keep this width the same in command-palette.css. */
+@media screen and (max-width: 1140px) {
   .s-header__menu-toggle {
     display: flex;
     z-index: 90;
@@ -2591,18 +2593,23 @@ section#featured::after,
     right: -300px;
     width: 300px;
     height: 100vh;
+    height: 100dvh; /* only the part that a phone's toolbars leave in view */
     background: var(--mobile-nav-bg);
     backdrop-filter: blur(8px);
     padding: 2rem;
     flex-direction: column;
     align-items: flex-start;
-    transition: right 0.3s ease;
+    overflow-y: auto;
+    visibility: hidden; /* keeps the closed menu out of the tab order */
+    transition: right 0.3s ease, visibility 0.3s;
     box-shadow: -2px 0 10px var(--mobile-nav-shadow);
     z-index: 100;
   }
 
   .s-header__nav.is-active {
     right: 0;
+    visibility: visible;
+    transition: right 0.3s ease;
   }
 
   .s-header__nav-close-btn {
@@ -2613,6 +2620,7 @@ section#featured::after,
     color: var(--color-text);
     text-decoration: none;
     font-size: 1.6rem;
+    transition: none; /* visible at once, so it can take focus when the menu opens */
   }
 
   .s-header__nav h3 {
@@ -2669,7 +2677,10 @@ section#featured::after,
     height: auto;
     padding: 1rem 0;
   }
+}
 
+/* Large Mobile to Small Tablet (768px and below) */
+@media screen and (max-width: 768px) {
   .s-about__grid {
     padding: 0 1rem;
   }
@@ -2799,6 +2810,13 @@ section#featured::after,
 
   .position-section h3 {
     font-size: 1.6rem;
+  }
+}
+
+/* Very narrow screens: smaller logos, so both stay inside the header */
+@media screen and (max-width: 350px) {
+  .s-header__logo {
+    height: 50px;
   }
 }
 

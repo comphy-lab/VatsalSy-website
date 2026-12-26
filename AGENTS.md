@@ -73,7 +73,7 @@ The following pages redirect to the CoMPhy Lab website:
 - contact.md → <https://comphy-lab.org/join>
 - research-interests.md, research-interest.md →
   <https://comphy-lab.org/research>
-- talks.md → <https://comphy-lab.org/research>
+- talks.md → <https://comphy-lab.org/talks/>
 
 ### Jekyll Configuration
 

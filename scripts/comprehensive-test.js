@@ -522,7 +522,7 @@ describe('🔀 Redirect Pages', () => {
     { file: 'contact.md', url: 'https://comphy-lab.org/join' },
     { file: 'research-interests.md', url: 'https://comphy-lab.org/research' },
     { file: 'phd-thesis.md', url: 'https://comphy-lab.org/research#thesis' },
-    { file: 'talks.md', url: 'https://comphy-lab.org/research' }
+    { file: 'talks.md', url: 'https://comphy-lab.org/talks/' }
   ];
   
   redirectPages.forEach(({ file, url }) => {

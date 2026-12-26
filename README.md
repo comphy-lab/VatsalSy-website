@@ -33,7 +33,7 @@ The personal website for Vatsal Sanjay, hosted at [comphy-lab.org/VatsalSy-websi
 ├── phd-thesis.md          # PhD Thesis page (Viscous Free-Surface Flows)
 ├── research-interests.md  # Research interests page (redirects to comphy-lab.org/research)
 ├── research-interest.md   # Redirect to comphy-lab.org/research
-├── talks.md               # Talks page (redirects to comphy-lab.org/research)
+├── talks.md               # Talks page (redirects to comphy-lab.org/talks/)
 ├── Gemfile               # Ruby dependencies
 └── _site                 # Generated site (not tracked in git)
 ```
@@ -88,7 +88,7 @@ The personal website for Vatsal Sanjay, hosted at [comphy-lab.org/VatsalSy-websi
 - `research-interests.md`: Redirects to comphy-lab.org/research
 - `research-interest.md`: Redirects to comphy-lab.org/research
 - `phd-thesis.md`: Full content page for the PhD thesis "Viscous Free-Surface Flows"
-- `talks.md`: Redirects to comphy-lab.org/research
+- `talks.md`: Redirects to comphy-lab.org/talks/
 
 #### Contact Page
 

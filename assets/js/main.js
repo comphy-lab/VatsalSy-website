@@ -200,13 +200,32 @@
     const closeBtn = document.querySelector(".s-header__nav-close-btn");
     const menuLinks = document.querySelectorAll(".s-header__nav-list a");
 
+    const closeMenu = () => {
+      if (!nav || !nav.classList.contains("is-active")) return;
+      const hadFocus = nav.contains(document.activeElement);
+      nav.classList.remove("is-active");
+      if (hadFocus) menuToggle.focus({ preventScroll: true });
+    };
+
     // Handle click outside
     document.addEventListener("click", function (e) {
-      if (nav && nav.classList.contains("is-active")) {
-        // Check if click is outside nav and not on menu toggle
-        if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
-          nav.classList.remove("is-active");
-        }
+      // Check if click is outside nav and not on menu toggle
+      if (nav && !nav.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Escape closes the menu, but not while it is closing the command palette
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !e.target.closest("#simple-command-palette")) {
+        closeMenu();
+      }
+    });
+
+    // Close when the window outgrows the mobile menu (width set in styles.css)
+    window.addEventListener("resize", function () {
+      if (menuToggle && getComputedStyle(menuToggle).display === "none") {
+        closeMenu();
       }
     });
 
@@ -215,20 +234,21 @@
         e.preventDefault();
         e.stopPropagation(); // Prevent document click from immediately closing
         nav.classList.add("is-active");
+        // Back to the top at once, so Close is in view when it takes focus
+        nav.scrollTo({ top: 0, behavior: "instant" });
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
       });
     }
 
     if (closeBtn) {
       closeBtn.addEventListener("click", function (e) {
         e.preventDefault();
-        nav.classList.remove("is-active");
+        closeMenu();
       });
     }
 
     menuLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("is-active");
-      });
+      link.addEventListener("click", closeMenu);
     });
   };
   
@@ -247,11 +267,12 @@
         // Handle links with /#section format
         const baseurl = window.SITE_BASEURL || "";
         if (href.startsWith(baseurl + "/#")) {
-          e.preventDefault();
           const targetId = href.substring(baseurl.length + 2); // Remove baseurl/#
           const target = document.getElementById(targetId);
           
+          // Not on this page: let the link open the homepage section
           if (target) {
+            e.preventDefault();
             // Calculate offset for header
             const headerHeight = document.querySelector(".s-header").offsetHeight;
             const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;

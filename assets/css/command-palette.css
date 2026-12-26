@@ -276,8 +276,8 @@
   display: none;
 }
 
-/* Mobile styling for command palette button */
-@media screen and (max-width: 768px) {
+/* Mobile styling for command palette button; same width as the mobile menu in styles.css */
+@media screen and (max-width: 1140px) {
   .command-palette-button {
     margin: 0.8rem 0;
     width: 100%;
@@ -288,7 +288,9 @@
     justify-content: center;
     padding: 0.8rem;
   }
-  
+}
+
+@media screen and (max-width: 768px) {
   .simple-command-palette-modal {
     width: 95vw;
     max-width: 95vw;
